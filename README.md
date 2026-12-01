@@ -42,3 +42,7 @@ Commit/push ไฟล์ทั้งหมดเข้า repository เดิ�
 `profiles`: id, student_staff_id, full_name, department, email, created_at, updated_at.
 
 สถานะ activities: `scheduled`, `ongoing`, `completed`, `cancelled`.
+
+
+## UI Refresh
+The interface has been refreshed with a responsive modern dashboard layout, softened surfaces, improved spacing, hover/focus states, modal motion, and consistent college logo branding. The original HTML IDs and JS logic are retained.
