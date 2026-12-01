@@ -1,4 +1,1 @@
-import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
-export const SUPABASE_URL = 'https://mbygkqetjrkzygmloxga.supabase.co';
-export const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_QNN-sfhSKk9vfI3r8ljYkA_-OiKxTnC';
-export const supabase = createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+import{createClient}from'https://esm.sh/@supabase/supabase-js@2.49.8';export const supabase=createClient('https://mbygkqetjrkzygmloxga.supabase.co','sb_publishable_QNN-sfhSKk9vfI3r8ljYkA_-OiKxTnC');export const base=()=>location.origin+location.pathname.slice(0,location.pathname.lastIndexOf('/'));export const esc=s=>String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));export const labels={scheduled:'กำหนดการ',ongoing:'กำลังดำเนินการ',completed:'เสร็จสิ้น',cancelled:'ยกเลิก'};export const badge=s=>`<span class="badge ${s}">${labels[s]||s}</span>`;export const time=t=>t?t.slice(0,5):'ไม่ระบุเวลา';
