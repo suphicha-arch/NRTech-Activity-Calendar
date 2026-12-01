@@ -1,1 +1,47 @@
-<!DOCTYPE html><html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>NRTech | จัดการกิจกรรม</title><link rel="stylesheet" href="css/style.css"></head><body><header class="topbar"><a class="brand compact" href="calendar.html"><img src="photo/logo.jpg" class="college-logo" alt="โลโก้วิทยาลัยเทคนิคนางรอง"><div><b>NRTECH</b><small>ADMIN CONSOLE</small></div></a><nav><a href="calendar.html">กลับสู่ปฏิทิน</a><button class="btn-outline" id="logout">ออกจากระบบ</button></nav></header><main class="page"><section class="page-heading"><div><span class="eyebrow">EVENT MANAGEMENT</span><h1>จัดการกิจกรรม</h1><p>เพิ่ม แก้ไข และดูแลข้อมูลกิจกรรมของวิทยาลัย</p></div><button id="newActivity" class="btn-primary">＋ เพิ่มกิจกรรม</button></section><div class="admin-grid"><section class="surface admin-form-panel"><span class="panel-kicker">ACTIVITY FORM</span><h2 id="formHeading">เพิ่มกิจกรรมใหม่</h2><form id="activityForm"><input id="activityId" type="hidden"><label>ชื่อกิจกรรม <b class="required">*</b><input id="activityName" required placeholder="ชื่อกิจกรรม"></label><div class="form-two"><label>วันที่จัดกิจกรรม <b class="required">*</b><input id="activityDate" type="date" required></label><label>สถานะ<select id="activityStatus"><option value="scheduled">กำหนดการ</option><option value="ongoing">กำลังดำเนินการ</option><option value="completed">เสร็จสิ้น</option><option value="cancelled">ยกเลิก</option></select></label></div><div class="form-two"><label>เวลาเริ่ม<input id="startTime" type="time"></label><label>เวลาสิ้นสุด<input id="endTime" type="time"></label></div><label>สถานที่<input id="activityLocation" placeholder="สถานที่จัดกิจกรรม"></label><label>รายละเอียด<textarea id="activityDescription" rows="4" placeholder="รายละเอียดกิจกรรม / กำหนดการ / หมายเหตุ"></textarea></label><div class="form-buttons"><button class="btn-primary" id="saveActivity">บันทึกกิจกรรม</button><button type="button" id="clearForm" class="btn-outline">ล้างแบบฟอร์ม</button></div><div id="formMessage" class="message"></div></form></section><section class="surface admin-list-panel"><div class="list-toolbar"><div><span class="panel-kicker">DATABASE RECORDS</span><h2>กิจกรรมในระบบ</h2><small id="recordCount"></small></div><input id="adminSearch" class="search-admin" placeholder="ค้นหา"></div><div id="adminRecords"></div></section></div><footer class="page-footer">NRTECH · ADMINISTRATION</footer></main><script type="module" src="js/admin.js"></script></body></html>
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>NRTech | Admin Console</title><link rel="stylesheet" href="css/style.css">
+</head>
+<body class="admin-page">
+<header class="topbar admin-topbar">
+  <a class="brand compact" href="calendar.html"><img src="photo/logo.jpg" class="college-logo" alt="โลโก้วิทยาลัยเทคนิคนางรอง"><div><b>NRTECH</b><small>ADMIN CONSOLE</small></div></a>
+  <nav><a href="calendar.html">↗ ดูปฏิทิน</a><button class="btn-outline" id="logout">ออกจากระบบ</button></nav>
+</header>
+<main class="page admin-page-wrap">
+  <section class="admin-welcome">
+    <div><span class="eyebrow">ADMINISTRATION · EVENT CONTROL</span><h1>จัดการกิจกรรม</h1><p>จัดระเบียบ ปรับปรุง และเผยแพร่กำหนดการของวิทยาลัยในที่เดียว</p></div>
+    <div class="admin-welcome-actions"><button class="btn-outline" id="exportAdminCsv">↓ Export CSV</button><button id="newActivity" class="btn-primary">＋ สร้างกิจกรรม</button></div>
+  </section>
+  <section class="admin-stat-grid" aria-label="สรุปกิจกรรม">
+    <article class="admin-stat-card"><div class="admin-stat-icon wine-icon">▦</div><div><small>กิจกรรมทั้งหมด</small><strong id="statTotal">—</strong><span>รายการในระบบ</span></div></article>
+    <article class="admin-stat-card"><div class="admin-stat-icon amber-icon">◷</div><div><small>กำหนดการ</small><strong id="statScheduled">—</strong><span>รอดำเนินการ</span></div></article>
+    <article class="admin-stat-card"><div class="admin-stat-icon green-icon">●</div><div><small>กำลังดำเนินการ</small><strong id="statOngoing">—</strong><span>กิจกรรมปัจจุบัน</span></div></article>
+    <article class="admin-stat-card"><div class="admin-stat-icon blue-icon">✓</div><div><small>เสร็จสิ้น</small><strong id="statCompleted">—</strong><span>กิจกรรมที่ผ่านมา</span></div></article>
+  </section>
+  <div class="admin-workspace">
+    <section class="surface admin-form-panel admin-editor">
+      <div class="admin-panel-heading"><div><span class="panel-kicker">ACTIVITY EDITOR</span><h2 id="formHeading">สร้างกิจกรรมใหม่</h2><p>กรอกข้อมูลกิจกรรมเพื่อเพิ่มลงในปฏิทิน</p></div><span class="editor-badge">FORM</span></div>
+      <form id="activityForm">
+        <input id="activityId" type="hidden">
+        <label>ชื่อกิจกรรม <b class="required">*</b><input id="activityName" required maxlength="180" placeholder="เช่น กิจกรรมวันวิทยาศาสตร์"></label>
+        <div class="form-two"><label>วันที่จัดกิจกรรม <b class="required">*</b><input id="activityDate" type="date" required></label><label>สถานะ<select id="activityStatus"><option value="scheduled">กำหนดการ</option><option value="ongoing">กำลังดำเนินการ</option><option value="completed">เสร็จสิ้น</option><option value="cancelled">ยกเลิก</option></select></label></div>
+        <div class="form-two"><label>เวลาเริ่ม<input id="startTime" type="time"></label><label>เวลาสิ้นสุด<input id="endTime" type="time"></label></div>
+        <label>สถานที่จัดกิจกรรม<input id="activityLocation" maxlength="180" placeholder="อาคาร / ห้อง / สถานที่"></label>
+        <label>รายละเอียด<textarea id="activityDescription" rows="4" placeholder="รายละเอียด กำหนดการ หรือหมายเหตุ"></textarea></label>
+        <label>โปสเตอร์กิจกรรม <span class="optional">(ไม่บังคับ)</span><input id="activityPoster" type="url" placeholder="https://.../poster.jpg"></label>
+        <small class="form-hint">ลิงก์รูปภาพ HTTPS ที่เปิดสาธารณะ</small><div id="posterPreview" class="admin-poster-preview hidden"></div>
+        <div class="form-buttons admin-form-actions"><button class="btn-primary" id="saveActivity">บันทึกกิจกรรม</button><button type="button" id="clearForm" class="btn-outline">ล้างแบบฟอร์ม</button></div><div id="formMessage" class="message" role="status"></div>
+      </form>
+    </section>
+    <section class="surface admin-list-panel admin-records-panel">
+      <div class="admin-panel-heading records-heading"><div><span class="panel-kicker">ACTIVITY LIBRARY</span><h2>รายการกิจกรรม</h2><p id="recordCount">กำลังโหลด...</p></div><span class="records-icon">▤</span></div>
+      <div class="admin-filterbar"><div class="admin-searchbox"><span>⌕</span><input id="adminSearch" placeholder="ค้นหาชื่อกิจกรรมหรือสถานที่..." aria-label="ค้นหากิจกรรม"></div><select id="statusFilter" aria-label="กรองสถานะ"><option value="all">ทุกสถานะ</option><option value="scheduled">กำหนดการ</option><option value="ongoing">กำลังดำเนินการ</option><option value="completed">เสร็จสิ้น</option><option value="cancelled">ยกเลิก</option></select></div>
+      <div id="adminRecords" class="admin-records-list"></div>
+    </section>
+  </div>
+  <footer class="page-footer">NRTECH · ADMINISTRATION <span>ACTIVITY CALENDAR</span></footer>
+</main>
+<script type="module" src="js/admin.js"></script>
+</body></html>

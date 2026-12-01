@@ -46,3 +46,24 @@ Commit/push ไฟล์ทั้งหมดเข้า repository เดิ�
 
 ## UI Refresh
 The interface has been refreshed with a responsive modern dashboard layout, softened surfaces, improved spacing, hover/focus states, modal motion, and consistent college logo branding. The original HTML IDs and JS logic are retained.
+
+## UI/UX update (Dashboard + Agenda + Export)
+
+This package includes the refreshed dashboard and calendar UX:
+- Month and Agenda view toggle
+- Featured upcoming activity card (shows poster image when `poster_url` exists)
+- Activity poster URL field in Admin (HTTPS public image URL only)
+- Event details modal with poster preview and multiline description
+- Print / Save as PDF (uses the browser print dialog; select Save as PDF)
+- Export `.ics` calendar file for personal calendar apps
+- Search keyboard shortcut `/` to focus the search field; Escape closes detail modal
+- Improved responsive layouts and print stylesheet
+
+The `poster_url` column was added to the connected Supabase `activities` table and verified. For a poster, paste a public HTTPS image URL into Admin. The file `database/add_poster_url.sql` contains the additive migration for other environments.
+
+## How to run
+1. Open this folder in VS Code.
+2. Use Live Server on `index.html`.
+3. Sign in / register. Admin users can use `admin.html`.
+4. Add/edit activities; poster link is optional.
+5. In Calendar, switch to Agenda, print/save PDF, or export `.ics`.
