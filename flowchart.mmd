@@ -1,17 +1,17 @@
 flowchart TD
- A([Start])-->B[Login/Register]
- B-->C{Authenticated?}
- C--No-->D[Sign up / Login]
- D-->E{Valid?}
- E--No-->D
- E--Yes-->F[Check role]
- C--Yes-->F
- F-->G[Calendar]
- G-->H[Select date / details]
- H-->I{Admin?}
- I--Yes-->J[Create/Edit/Delete activities]
- J-->G
- I--No-->K[Search/Filter/View]
- K-->L{Logout?}
- L--No-->G
- L--Yes-->M([End])
+ A([เริ่มต้น]) --> B[หน้า Login / Register]
+ B --> C{เข้าสู่ระบบแล้ว?}
+ C -- ไม่ --> D[สมัครสมาชิก / Login]
+ D --> E{ข้อมูลถูกต้อง?}
+ E -- ไม่ --> D
+ E -- ใช่ --> F[ตรวจสิทธิ์ User/Admin]
+ C -- ใช่ --> F
+ F --> G[ปฏิทินกิจกรรม + วันหยุด]
+ G --> H[เลือกวัน / ค้นหา / ดูรายละเอียด]
+ H --> I{Admin?}
+ I -- ใช่ --> J[เพิ่ม / แก้ไข / ลบกิจกรรม]
+ J --> G
+ I -- ไม่ --> K[ดูข้อมูลกิจกรรม]
+ K --> L{ออกจากระบบ?}
+ L -- ไม่ --> G
+ L -- ใช่ --> M([สิ้นสุด])
