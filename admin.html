@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="th"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>จัดการกิจกรรม | NRTech</title><link rel="stylesheet" href="css/style.css"></head>
+<body>
+<header class="topbar"><a class="brand" href="calendar.html">NRTech <span>จัดการกิจกรรม</span></a><nav><a href="calendar.html">ดูปฏิทิน</a><button id="logoutBtn" class="outline">ออกจากระบบ</button></nav></header>
+<main class="page"><section class="page-heading"><p class="eyebrow">ADMINISTRATION</p><h1>จัดการกิจกรรม</h1><p>เพิ่ม แก้ไข หรือลบกิจกรรมในปฏิทิน</p></section>
+<section class="admin-card"><h2 id="formTitle">เพิ่มกิจกรรม</h2>
+<form id="activityForm" class="admin-form">
+<input type="hidden" id="activityId">
+<label>ชื่อกิจกรรม<input id="activityName" required></label>
+<div class="form-row"><label>วันที่<input id="activityDate" type="date" required></label><label>สถานะ<select id="activityStatus"><option value="scheduled">กำหนดการ</option><option value="ongoing">กำลังดำเนินการ</option><option value="completed">เสร็จสิ้น</option><option value="cancelled">ยกเลิก</option></select></label></div>
+<div class="form-row"><label>เวลาเริ่ม<input id="startTime" type="time"></label><label>เวลาสิ้นสุด<input id="endTime" type="time"></label></div>
+<label>สถานที่<input id="location"></label><label>รายละเอียด<textarea id="description" rows="4"></textarea></label>
+<div class="form-row"><button class="primary" type="submit">บันทึกกิจกรรม</button><button class="outline" type="button" id="cancelEdit">ล้างแบบฟอร์ม</button></div>
+</form><p id="message" class="message"></p></section>
+<h2 class="section-title">รายการกิจกรรม</h2><div id="adminActivityList" class="activity-grid"></div>
+</main><script type="module" src="js/admin.js"></script>
+</body></html>

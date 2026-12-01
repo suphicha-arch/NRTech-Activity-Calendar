@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="th">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ปฏิทินกิจกรรม | NRTech</title><link rel="stylesheet" href="css/style.css"></head>
+<body>
+<header class="topbar"><a class="brand" href="calendar.html">NRTech <span>ปฏิทินกิจกรรม</span></a><nav><a href="calendar.html">กิจกรรม</a><a id="adminLink" class="hidden" href="admin.html">จัดการกิจกรรม</a><button id="logoutBtn" class="outline">ออกจากระบบ</button></nav></header>
+<main class="page">
+  <section class="page-heading"><p class="eyebrow">NANGRONG TECHNICAL COLLEGE</p><h1>ปฏิทินกิจกรรม</h1><p>ติดตามกิจกรรมและกำหนดการของวิทยาลัยเทคนิคนางรอง</p></section>
+  <section class="filters"><input id="searchInput" placeholder="ค้นหาชื่อกิจกรรม / สถานที่"><select id="statusFilter"><option value="">ทุกสถานะ</option><option value="scheduled">กำหนดการ</option><option value="ongoing">กำลังดำเนินการ</option><option value="completed">เสร็จสิ้น</option><option value="cancelled">ยกเลิก</option></select></section>
+  <div id="activityList" class="activity-grid"></div><p id="message" class="message"></p>
+</main>
+<script type="module" src="js/calendar.js"></script>
+</body></html>
